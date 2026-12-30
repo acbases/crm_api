@@ -76,6 +76,7 @@ Route::post('/users/import-allpro-rh', [UserController::class, 'importAllproRhUs
 
 Route::post('/visite', [VisiteController::class, 'createVisite']);
 Route::put('/visite/{id}', [VisiteController::class, 'updateVisite']);
+Route::put('/visite/{id}/client', [VisiteController::class, 'changeClientVisite']);
 Route::post('/visite/{id}/delete', [VisiteController::class, 'deleteVisite']);
 Route::get('/visite', [VisiteController::class, 'getAllVisites']);
 Route::get('/visites-actif', [VisiteController::class, 'getVisitesActif']);

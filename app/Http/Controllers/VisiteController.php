@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ChangeClientVisiteRequest;
 use App\Http\Requests\StoreVisiteRequest;
 use App\Http\Requests\UpdateVisiteRequest;
 use App\Services\VisiteService;
@@ -38,6 +39,25 @@ class VisiteController extends Controller
         $visite = $this->visiteService->updateVisite(
             $id,
             $request->validated()
+        );
+
+        if (!$visite) {
+            return response()->json([
+                'message' => 'Visite not found',
+            ], 404);
+        }
+
+        return response()->json($visite);
+    }
+
+    public function changeClientVisite(ChangeClientVisiteRequest $request, $id)
+    {
+        $data = $request->validated();
+
+        $visite = $this->visiteService->changeClientVisite(
+            $id,
+            (int) $data['idclient'],
+            $data['matricule_modif']
         );
 
         if (!$visite) {

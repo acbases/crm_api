@@ -28,6 +28,14 @@ class VisiteService
         return $this->visiteRepository->update($id, $data);
     }
 
+    /**
+     * Transfère une visite (et tous ses rapports) vers un autre client.
+     */
+    public function changeClientVisite($id, int $idClient, string $matriculeModif)
+    {
+        return $this->visiteRepository->changeClientVisite($id, $idClient, $matriculeModif);
+    }
+
     public function findVisite($id)
     {
         return $this->visiteRepository->find($id);
